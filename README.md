@@ -57,6 +57,16 @@ docker compose up --build
 docker compose down
 ```
 
+## Автоматические проверки
+
+Локальный запуск тестов:
+
+```bash
+mvn -B test
+```
+
+При открытии или обновлении Pull Request в `main` GitHub Actions автоматически запускает тесты и сборку приложения. Workflow находится в `.github/workflows/ci.yml`.
+
 ## Проверка работоспособности
 
 1. Дождитесь сообщения о запуске Spring Boot.
