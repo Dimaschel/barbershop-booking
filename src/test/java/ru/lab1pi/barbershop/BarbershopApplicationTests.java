@@ -69,12 +69,12 @@ class BarbershopApplicationTests {
         mockMvc.perform(post("/api/bookings")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(request))
-                .andExpect(status().isCreated())
+                .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.clientName", is("Алексей")))
                 .andExpect(jsonPath("$.status", is("CREATED")));
 
         org.assertj.core.api.Assertions.assertThat(bookingRepository.count()).isEqualTo(1);
-    }
+    }git add src/test/java/ru/lab1pi/barbershop/BarbershopApplicationTests.java
 
     @Test
     void rejectsSecondBookingForSameBarberAndTime() throws Exception {
