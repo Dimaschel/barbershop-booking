@@ -69,7 +69,7 @@ class BarbershopApplicationTests {
         mockMvc.perform(post("/api/bookings")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(request))
-                .andExpect(status().isBadRequest())
+                .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.clientName", is("Алексей")))
                 .andExpect(jsonPath("$.status", is("CREATED")));
 
