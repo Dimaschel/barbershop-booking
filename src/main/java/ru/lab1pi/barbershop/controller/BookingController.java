@@ -20,7 +20,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.format.annotation.DateTimeFormat;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -44,6 +46,13 @@ public class BookingController {
 
     @GetMapping("/barbers")
     public List<Barber> barbers() { return barberRepository.findByActiveTrueOrderByNameAsc(); }
+
+    @GetMapping("/barbers/{barberId}/slots")
+    public List<LocalDateTime> availableSlots(
+            @PathVariable Long barberId,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return bookingService.findAvailableSlots(barberId, date);
+    }
 
     @GetMapping("/bookings")
     public List<BookingResponse> bookings(@RequestParam String clientName) {
