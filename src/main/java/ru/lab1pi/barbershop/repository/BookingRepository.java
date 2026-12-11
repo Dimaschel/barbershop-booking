@@ -10,6 +10,8 @@ import java.util.Optional;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
     boolean existsByBarberIdAndAppointmentAtAndStatus(Long barberId, LocalDateTime appointmentAt, BookingStatus status);
+    List<Booking> findByBarberIdAndAppointmentAtGreaterThanEqualAndAppointmentAtLessThanAndStatus(
+            Long barberId, LocalDateTime from, LocalDateTime to, BookingStatus status);
     List<Booking> findByClientNameIgnoreCaseOrderByAppointmentAtAsc(String clientName);
     Optional<Booking> findByIdAndClientNameIgnoreCase(Long id, String clientName);
 }

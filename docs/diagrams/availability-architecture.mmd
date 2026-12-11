@@ -1,0 +1,13 @@
+flowchart TD
+    Client[Клиент или HTTP-клиент]
+    Controller[BookingController\nGET /api/barbers/{id}/slots]
+    Service[BookingService\nfindAvailableSlots]
+    Repository[BookingRepository\nактивные записи за день]
+    Database[(PostgreSQL)]
+
+    Client --> Controller
+    Controller --> Service
+    Service --> Repository
+    Repository --> Database
+    Service --> Controller
+    Controller --> Client
