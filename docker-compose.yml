@@ -5,8 +5,6 @@ services:
       POSTGRES_DB: barbershop
       POSTGRES_USER: barber
       POSTGRES_PASSWORD: barber
-    ports:
-      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -16,7 +14,9 @@ services:
       retries: 10
 
   app:
-    build: .
+    build:
+      context: .
+      target: runtime
     depends_on:
       db:
         condition: service_healthy
@@ -25,7 +25,14 @@ services:
       SPRING_DATASOURCE_USERNAME: barber
       SPRING_DATASOURCE_PASSWORD: barber
     ports:
-      - "8080:8080"
+      - "${APP_PORT:-8080}:8080"
+
+  tests:
+    build:
+      context: .
+      target: tests
+    profiles: ["test"]
+    command: ["mvn", "-B", "test"]
 
 volumes:
   postgres_data:
