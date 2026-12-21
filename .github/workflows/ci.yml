@@ -17,15 +17,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
-
       - name: Run tests
-        run: mvn -B test
+        run: docker compose run --build --rm -T tests
 
-      - name: Build application
-        run: mvn -B package -DskipTests
+      - name: Validate Compose configuration
+        run: docker compose --profile test config --quiet
+
+      - name: Build application image
+        run: docker compose build app
